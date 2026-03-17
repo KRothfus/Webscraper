@@ -128,20 +128,20 @@ async function checkBase(base: string, current: string): Promise<boolean> {
 export async function crawlPage(
   baseURL: string,
   currentURL: string = baseURL,
-  pages: Record<string, number> = {},
+  pages: Record<string, ExtractedPageData> = {},
 ) {
   let count = 1;
   if (await checkBase(baseURL, currentURL)) {
     return pages;
   }
   const normURL = normalizeURL(currentURL);
-  if (normURL in pages) {
-    pages[normURL]++;
-    // console.log(normURL + ":" + pages[normURL]);
-    return pages;
-  } else {
-    pages[normURL] = 1;
-  }
+  // if (normURL in pages) {
+  //   pages[normURL]++;
+  //   // console.log(normURL + ":" + pages[normURL]);
+  //   return pages;
+  // } else {
+  //   pages[normURL] = 1;
+  // }
   try {
     const pageHTML = (await getHTML(currentURL)) as string;
     if (!pageHTML) {
@@ -162,7 +162,7 @@ export async function crawlPage(
 
 
 
-export async function crawlSiteAsync(baseURL: string){
-    const crawler = new ConcurrentCrawler(baseURL, 1)
+export async function crawlSiteAsync(baseURL: string, maxConcurrency: number, maxPages: number){
+    const crawler = new ConcurrentCrawler(baseURL, maxConcurrency,maxPages)
     return await crawler.crawl()
   }
